@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Ultimate Love App 🎄❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(#0b3d2e,#145a32);
+  color:white;
+  text-align:center;
+}
+.card{
+  background:rgba(255,255,255,0.2);
+  margin:20px auto;
+  padding:20px;
+  border-radius:20px;
+  width:90%;
+  max-width:420px;
+}
+button{
+  background:#2ecc71;
+  border:none;
+  padding:15px 25px;
+  font-size:18px;
+  border-radius:30px;
+  color:white;
+  cursor:pointer;
+}
+.hidden{display:none}
+input[type=range]{width:100%}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.box{
+  background:#27ae60;
+  padding:15px;
+  font-size:22px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.confetti{
+  position:fixed;
+  top:-10px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<h1>🎄 Welcome, Falguni 🎄</h1>
+
+<!-- PAGE 1 -->
+<div class="card" id="p1">
+<h2>💖 Love Meter</h2>
+<input type="range" min="0" max="100" value="50" oninput="love(this.value)">
+<h3 id="lv">50% ❤️</h3>
+<button onclick="go(2)">NEXT 🔔</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="p2">
+<h2>🧠 Memory Game</h2>
+<p>Match the hearts</p>
+<div class="grid" id="game"></div>
+<button onclick="go(3)">NEXT 🔔</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="p3">
+<h2>❓ Love Quiz</h2>
+<p>Is this love infinite?</p>
+<button onclick="quiz(true)">YES 💖</button>
+<button onclick="quiz(false)">NO 😅</button>
+<p id="qres"></p>
+<button onclick="go(4)">NEXT 🔔</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card hidden" id="p4">
+<h2>🎁 Surprise Gift</h2>
+<p>Tap to open</p>
+<button onclick="gift()">OPEN 🎁</button>
+<p id="giftText"></p>
+</div>
+
+<script>
+let score=0;
+
+function love(v){
+  document.getElementById("lv").innerText=v+"% ❤️";
+}
+
+function go(n){
+  document.querySelectorAll(".card").forEach(c=>c.classList.add("hidden"));
+  document.getElementById("p"+n).classList.remove("hidden");
+}
+
+function quiz(ans){
+  if(ans){
+    document.getElementById("qres").innerText="Correct! Love is infinite ❤️";
+    confetti();
+  }else{
+    document.getElementById("qres").innerText="Wrong 😄 Try again!";
+  }
+}
+
+function gift(){
+  document.getElementById("giftText").innerHTML=
+  "🎄 You are my favorite Christmas gift ❤️✨";
+  confetti();
+}
+
+/* Memory */
+let emojis=["❤️","🎄","🎅","⭐","❤️","🎄","🎅","⭐"].sort(()=>0.5-Math.random());
+let first=null,lock=false;
+emojis.forEach(e=>{
+  let b=document.createElement("div");
+  b.className="box";
+  b.innerText="❓";
+  b.onclick=()=>{
+    if(lock||b.innerText!="❓")return;
+    b.innerText=e;
+    if(!first){first=b;}
+    else{
+      lock=true;
+      setTimeout(()=>{
+        if(first.innerText!=b.innerText){
+          first.innerText="❓";
+          b.innerText="❓";
+        }
+        first=null;lock=false;
+      },700);
+    }
+  };
+  document.getElementById("game").appendChild(b);
+});
+
+/* Confetti */
+function confetti(){
+  for(let i=0;i<30;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.innerText="✨";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=2+Math.random()*3+"s";
+    document.body.appendChild(c);
+  }
+}
+
+/* Snow */
+for(let i=0;i<30;i++){
+  let s=document.createElement("div");
+  s.className="confetti";
+  s.innerText="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=3+Math.random()*5+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
